@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0">
+    <title>2027年考研精细化闹钟（梁臣豪制作）</title>
+    <style>
+        /* ===== 样式与之前相同，此处省略以节省篇幅，实际已包含全部样式 ===== */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei", system-ui, sans-serif;transition: all 0.2s ease;}
+        body{
+            background: #f7f9ff;
+            min-height: 100vh;
+            padding:20px 10px;
+        }
+        body.dark{
+            background: #161a2b;
+        }
+        .container{
+            max-width:1080px;
+            margin:0 auto;
+            background:#e8f0fe;
+            border-radius:24px;
+            padding:32px;
+            position: relative;
+            overflow: hidden;
+        }
+        body.dark .container{
+            background:rgba(26, 30, 52, 0.95);
+        }
+        .left-blue-ellipse{
+            position: absolute;
+            left: 10px;
+            top: 180px;
+            width: 90px;
+            height: 180px;
+            background: #c7d2fe;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        body.dark .left-blue-ellipse{
+            background: rgba(99, 102, 241, 0.35);
+        }
+        .top-header{
+            position: relative;
+            z-index: 2;
+            background: #eef6ff;
+            border-radius:20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        body.dark .top-header{
+            background: rgba(30, 64, 175, 0.25);
+        }
+        h1{
+            text-align:center;
+            font-size:30px;
+            color:#1e293b;
+            margin-bottom:12px;
+        }
+        body.dark h1{color:#f0f0f0;}
+        .clock-main{
+            font-size:64px;
+            text-align:center;
+            font-weight:bold;
+            color:#1d4ed8;
+            letter-spacing:3px;
+            margin:12px 0;
+        }
+        .date-text{
+            text-align:center;
+            font-size:19px;
+            color:#475569;
+            margin-bottom:0;
+        }
+        body.dark .date-text{color:#ccc;}
+        .countdown-box{
+            margin-top:16px;
+            padding:16px;
+            background:#dbeafe;
+            border-radius:16px;
+        }
+        body.dark .countdown-box{
+            background:rgba(37, 99, 235, 0.2);
+        }
+        .countdown-title{
+            font-size:22px;
+            color:#1d4ed8;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+        body.dark .countdown-title{
+            color:#a5b4fc;
+        }
+        .countdown-day-num{
+            font-size:36px;
+            color:#ef4444;
+            font-weight:bold;
+        }
+        body.dark .countdown-day-num{
+            color:#fb7185;
+        }
+        .countdown-desc{
+            margin-top:8px;
+            font-size:16px;
+            color:#334155;
+        }
+        body.dark .countdown-desc{
+            color:#cbd5e1;
+        }
+        .count-wrap{
+            background:#ffffff;
+            border-radius:16px;
+            padding:20px;
+            margin-bottom:24px;
+            text-align:center;
+            position: relative;
+            z-index: 2;
+        }
+        body.dark .count-wrap{background:#242a48;}
+        .count-wrap p{
+            font-size:24px;
+            margin:10px 0;
+            color:#1e293b;
+            font-weight:600;
+        }
+        body.dark .count-wrap p{color:#eee;}
+        .count-wrap span{
+            font-weight:bold;
+            color:#1d4ed8;
+            font-size:30px;
+        }
+        body.dark .count-wrap span{color:#a5b4fc;}
+        .ctrl-bar{
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+            justify-content:center;
+            margin-bottom:26px;
+            position: relative;
+            z-index: 2;
+        }
+        .ctrl-bar button{
+            border:none;
+            padding:11px 16px;
+            border-radius:10px;
+            font-size:14.5px;
+            cursor:pointer;
+            font-weight:500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .ctrl-bar button:hover{
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+        }
+        .ctrl-bar button:active{
+            transform: translateY(0px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .btn-open{background:#10b981;color:#fff;}
+        .btn-open:hover{background:#059669;}
+        .btn-close{background:#ef4444;color:#fff;}
+        .btn-close:hover{background:#dc2626;}
+        .btn-day{background:#667eea;color:#fff;}
+        .btn-day:hover{background:#5b6fd8;}
+        .btn-dark{background:#444;color:#fff;}
+        .btn-dark:hover{background:#333;}
+        .btn-reset{background:#f97316;color:#fff;}
+        .btn-reset:hover{background:#ea580c;}
+        .btn-test{background:#6b7280;color:#fff;}
+        .btn-test:hover{background:#4b5563;}
+        .btn-check{background:#0284c7;color:#fff;}
+        .btn-check:hover{background:#0369a1;}
+        .btn-save{background:#0891b2;color:#fff;}
+        .btn-save:hover{background:#0e7490;}
+        .btn-load{background:#7c3aed;color:#fff;}
+        .btn-load:hover{background:#6d28d9;}
+        .btn-full{background:#14b8a6;color:#fff;}
+        .btn-full:hover{background:#0d9488;}
+        .btn-edit-plan{background:#e64980;color:#fff;}
+        .btn-edit-plan:hover{background:#d6336c;}
+        .btn-history{background:#f59e0b;color:#fff;}
+        .btn-history:hover{background:#d97706;}
+        .btn-select-ring{background:#8b5cf6;color:#fff;}
+        .btn-select-ring:hover{background:#7c3aed;}
+
+        .set-wrap{
+            background:#ffffff;
+            border-radius:16px;
+            padding:18px 22px;
+            margin-bottom:24px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:24px;
+            align-items:center;
+            position: relative;
+            z-index: 2;
+        }
+        body.dark .set-wrap{background:#2c3154;}
+        .set-wrap div{color:#1e293b;}
+        body.dark .set-wrap div{color:#eee;}
+        body.dark input[type="range"]{
+            background:#444;
+        }
+        .stat-card{
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:10px;
+            margin-bottom:24px;
+            position: relative;
+            z-index: 2;
+        }
+        .stat-item{
+            background:#ffffff;
+            padding:12px 8px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0.08);
+        }
+        body.dark .stat-item{background:#383c64;}
+        .stat-item .num{
+            font-size:24px;
+            font-weight:bold;
+            color:#1d4ed8;
+        }
+        body.dark .stat-item .num{color:#a5b4fc;}
+        .stat-item .lab{
+            font-size:13px;
+            color:#475569;
+        }
+        body.dark .stat-item .lab{color:#ccc;}
+        .subject-wrap{
+            margin-bottom:30px;
+            position: relative;
+            z-index: 2;
+        }
+        .subject-title{
+            font-size:22px;
+            border-left:6px solid #f97316;
+            padding-left:12px;
+            margin-bottom:16px;
+            color:#1e293b;
+        }
+        body.dark .subject-title{color:#eee;}
+        .sub-grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap:16px;
+        }
+        .sub-card{
+            background:#ffffff;
+            border-radius:16px;
+            padding:20px;
+            box-shadow:0 4px 12px rgba(0,0,0.07);
+        }
+        body.dark .sub-card{background:#2d3056;}
+        .sub-math{border-top:6px solid #f97316;}
+        .sub-major{border-top:6px solid #8b5cf6;}
+        .sub-english{border-top:6px solid #0ea5e9;}
+        .sub-name{
+            font-size:18px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+        .math-name{color:#f97316;}
+        .major-name{color:#8b5cf6;}
+        .eng-name{color:#0ea5e9;}
+        .category-tabs{
+            display:flex;
+            gap:6px;
+            margin-bottom:12px;
+            flex-wrap:wrap;
+        }
+        .category-tab{
+            padding:6px 10px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:13px;
+            cursor:pointer;
+            background:#f5f5;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .category-tab:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        body.dark .category-tab{
+            background:#333;
+            border-color:#555;
+            color:#eee;
+        }
+        .category-tab.active{
+            background:#667eea;
+            color:#fff;
+            border-color:#667eea;
+        }
+        .math-tab.active{background:#f97316;border-color:#f97316;}
+        .major-tab.active{background:#8b5cf6;border-color:#8b5cf6;}
+        .eng-tab.active{background:#0ea5e9;border-color:#0ea5e9;}
+        .date-filter{
+            display:flex;
+            gap:6px;
+            margin-bottom:12px;
+            flex-wrap:wrap;
+            align-items:center;
+        }
+        .date-tab{
+            padding:6px 10px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:13px;
+            cursor:pointer;
+            background:#f5f5;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .date-tab:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        body.dark .date-tab{
+            background:#333;
+            border-color:#555;
+            color:#eee;
+        }
+        .date-tab.active{
+            background:#667eea;
+            color:#fff;
+            border-color:#667eea;
+        }
+        .date-filter input[type="date"]{
+            padding:5px 8px;
+            border:1px solid #ddd;
+            border-radius:6px;
+            font-size:13px;
+            background:#fff;
+        }
+        body.dark .date-filter input[type="date"]{
+            background:#333;
+            border-color:#555;
+            color:#fff;
+        }
+        .progress-bar-wrap{
+            width:100%;
+            height:10px;
+            background:#e2e8f0;
+            border-radius:5px;
+            overflow:hidden;
+            margin:10px 0;
+        }
+        body.dark .progress-bar-wrap{background:#444;}
+        .progress-math{height:100%;background:#f97316;width:0%;transition:width 0.6s ease-out;}
+        .progress-major{height:100%;background:#8b5cf6;width:0%;transition:width 0.6s ease-out;}
+        .progress-eng{height:100%;background:#0ea5e9;width:0%;transition:width 0.6s ease-out;}
+        .sub-info{
+            font-size:14px;
+            color:#475569;
+            margin-bottom:12px;
+        }
+        body.dark .sub-info{color:#ccc;}
+        .record-list{
+            max-height:160px;
+            overflow-y:auto;
+            margin:12px 0;
+        }
+        .record-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:6px 4px;
+            border-bottom:1px solid #eee;
+            font-size:14px;
+        }
+        body.dark .record-item{border-color:#444;color:#ddd;}
+        .record-item.done{
+            opacity:0.6;
+            text-decoration:line-through;
+        }
+        .record-content{
+            flex:1;
+        }
+        .record-date{
+            font-size:12px;
+            color:#999;
+            margin-left:8px;
+        }
+        body.dark .record-date{color:#aaa;}
+        .record-actions{
+            display:flex;
+            gap:6px;
+        }
+        .del-record{
+            color:#ef4444;
+            cursor:pointer;
+            padding:0 6px;
+            transition: transform 0.15s;
+        }
+        .del-record:hover{
+            color:#b91c1c;
+            transform: scale(1.1);
+        }
+        .finish-record{
+            color:#10b981;
+            cursor:pointer;
+            padding:0 6px;
+            transition: transform 0.15s;
+        }
+        .finish-record:hover{
+            color:#047857;
+            transform: scale(1.1);
+        }
+        .record-note{
+            font-size:11px;
+            color:#9ca3af;
+            margin-left:6px;
+        }
+        .add-record-row{
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            margin-top:10px;
+            align-items:center;
+        }
+        .add-record-row input[type="text"]{
+            flex:2;
+            min-width:150px;
+            padding:6px;
+            border:1px solid #ddd;
+            border-radius:6px;
+        }
+        .add-record-row input[type="date"]{
+            flex:0 0 140px;
+            padding:6px;
+            border:1px solid #ddd;
+            border-radius:6px;
+            font-size:13px;
+            background:#fff;
+        }
+        .add-record-row input[type="text"].note-input{
+            flex:1;
+            min-width:120px;
+            font-size:12px;
+            background:#f9fafb;
+        }
+        body.dark .add-record-row input{background:#333;border-color:#555;color:#fff;}
+        body.dark .add-record-row input.note-input{background:#2a2a3a;}
+        .add-record-row button{
+            padding:6px 10px;
+            border:none;
+            border-radius:6px;
+            color:#fff;
+            cursor:pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .add-record-row button:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0.16);
+        }
+        .add-record-row button:active{
+            transform: translateY(0px);
+        }
+        .btn-math-add{background:#f97316;}
+        .btn-math-add:hover{background:#ea580c;}
+        .btn-major-add{background:#8b5cf6;}
+        .btn-major-add:hover{background:#7c3aed;}
+        .btn-eng-add{background:#0ea5e9;}
+        .btn-eng-add:hover{background:#0284c7;}
+
+        .schedule-title{
+            font-size:23px;
+            border-left:6px solid #667eea;
+            padding-left:12px;
+            margin-bottom:18px;
+            color:#1e293b;
+        }
+        body.dark .schedule-title{color:#eee;}
+        .task-list{
+            max-height:520px;
+            overflow-y:auto;
+            padding-right:6px;
+        }
+        .task-item{
+            display:flex;
+            align-items:center;
+            padding:16px;
+            border-radius:14px;
+            margin-bottom:12px;
+            gap:12px;
+            background:#f8f9fc;
+            border-left:5px solid #667eea;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        body.dark .task-item{background:#2e3152;}
+        .task-item:hover{
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        body.dark .task-item:hover{
+            box-shadow: 0 6px 20px rgba(255,255,255,0.10);
+            transform: translateY(-2px);
+        }
+        .task-study{border-left-color:#22c55e;background:#bbf7d0;}
+        body.dark .task-study{background:#1e3a2e;}
+        .task-rest{border-left-color:#a855f7;background:#e9d5ff;}
+        body.dark .task-rest{background:#2d1b3e;}
+        .task-live{border-left-color:#3b82f6;background:#bfdbfe;}
+        body.dark .task-live{background:#1a2a4a;}
+
+        .task-running{
+            box-shadow:0 0 0 3px rgba(102, 126, 234, 0.4);
+        }
+        body.dark .task-running{
+            box-shadow:0 0 0 3px rgba(102, 126, 234, 0.6);
+        }
+        .task-past{
+            background:#e9e9eb !important;
+            opacity:0.75;
+        }
+        body.dark .task-past{
+            background:#2a2a38 !important;
+        }
+        .task-past .task-text{
+            color:#475569;
+        }
+        body.dark .task-past .task-text{
+            color:#aaa;
+        }
+        .task-item.task-done {
+            background: #e9e9eb !important;
+            border-left-color: #9ca3af !important;
+            opacity: 0.85;
+        }
+        body.dark .task-item.task-done {
+            background: #2a2a38 !important;
+        }
+        .task-item.task-done .task-text {
+            text-decoration: line-through;
+            color: #9ca3af !important;
+            opacity: 0.8;
+        }
+        body.dark .task-item.task-done .task-text {
+            color: #6b7280 !important;
+        }
+        .task-time{min-width:120px;font-weight:bold;color:#1d4ed8;}
+        body.dark .task-time{color:#a5b4fc;}
+        .task-text{flex:1;color:#1e293b;line-height:1.6;}
+        body.dark .task-text{color:#e4e4f0;}
+        .task-tag{min-width:60px;text-align:right;font-size:13px;color:#475569;}
+        body.dark .task-tag{color:#bbb;}
+
+        .task-toggle{
+            padding:4px 10px;
+            border-radius:6px;
+            font-size:13px;
+            cursor:pointer;
+            background:#d1d5db;
+            color:#374151;
+            border:1px solid #9ca3af;
+            white-space:nowrap;
+            margin-left:6px;
+            transition: all 0.2s ease;
+        }
+        .task-toggle:hover{
+            background:#9ca3af;
+            color:#1f2937;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .task-toggle.done{
+            background:#9ca3af;
+            border-color:#6b7280;
+            color:#1f2937;
+        }
+        .task-toggle.done:hover{
+            background:#6b7280;
+            color:#fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .task-toggle .badge{
+            font-size:11px;
+            margin-left:4px;
+            opacity:0.8;
+        }
+        .task-future-label{
+            font-size:13px;
+            color:#9ca3af;
+            margin-left:6px;
+            padding:4px 8px;
+            border-radius:6px;
+            background:#e5e7eb;
+        }
+        body.dark .task-future-label{
+            background:#374151;
+            color:#9ca3af;
+        }
+        .task-auto-done-label{
+            font-size:13px;
+            color:#9ca3af;
+            margin-left:6px;
+            padding:4px 8px;
+            border-radius:6px;
+            background:#e5e7eb;
+        }
+        body.dark .task-auto-done-label{
+            background:#374151;
+            color:#9ca3af;
+        }
+
+        .modal{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.65);
+            display:none;
+            z-index:9999;
+            align-items:center;
+            justify-content:center;
+        }
+        .modal-box{
+            background:#fff;
+            width:min(92%, 620px);
+            max-height:90vh;
+            overflow-y:auto;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 8px 30px rgba(0,0,0.22);
+            animation:pop 0.3s ease forwards;
+        }
+        body.dark .modal-box{background:#26294e;}
+        @keyframes pop{
+            from{opacity:0;transform:scale(0.85) translateY(-20px);}
+            to{opacity:1;transform:scale(1) translateY(0);}
+        }
+        .modal h2{font-size:26px;color:#1d4ed8;margin-bottom:16px;}
+        body.dark .modal h2{color:#a5b4fc;}
+        .modal p{font-size:18px;color:#333;margin-bottom:26px;line-height:1.7;}
+        body.dark .modal p{color:#e4e4f0;}
+        .modal button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:16px;
+            background:#667eea;
+            color:#fff;
+            font-size:17px;
+            cursor:pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .modal button:hover{
+            background:#5568d3;
+            transform:translateY(-3px);
+            box-shadow:0 6px 16px rgba(102,126,234,0.35);
+        }
+        .modal button:active{
+            transform: translateY(0px);
+        }
+        .plan-form{
+            text-align:left;
+            margin:20px 0;
+        }
+        .plan-row{
+            display:grid;
+            grid-template-columns: minmax(70px, 90px) minmax(70px, 90px) minmax(70px, 85px) 1fr minmax(60px, 70px);
+            gap:6px;
+            align-items:center;
+            margin:6px 0;
+        }
+        .plan-row input[type="time"]{
+            width:100%;
+            padding:6px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:14px;
+        }
+        .plan-row input[type="text"]{
+            width:100%;
+            padding:6px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:14px;
+        }
+        body.dark .plan-row input,body.dark .plan-row select{
+            background:#333;color:#fff;border-color:#555;
+        }
+        .plan-ops{display:flex;gap:4px;}
+        .plan-ops button{padding:4px 8px;font-size:12px;width:auto;border:none;border-radius:4px;cursor:pointer;transition: transform 0.15s, box-shadow 0.15s;}
+        .plan-ops button:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,0.15);}
+        .btn-del-line{background:#ef4444;color:#fff;}
+        .btn-del-line:hover{background:#dc2626;}
+        .add-plan-line{background:#10b981;color:#fff;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;transition: transform 0.15s, box-shadow 0.15s;margin:10px 0;}
+        .add-plan-line:hover{background:#059669;transform:translateY(-2px);box-shadow:0 4px 12px rgba(16,185,129,0.3);}
+        .reset-plan{background:#f97316;color:#fff;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;transition: transform 0.15s, box-shadow 0.15s;margin-top:12px;}
+        .reset-plan:hover{background:#ea580c;transform:translateY(-2px);box-shadow:0 4px 12px rgba(249,115,22,0.3);}
+        .bottom-status{
+            text-align:center;
+            margin-top:26px;
+            font-size:15px;
+            color:#475569;
+        }
+        body.dark .bottom-status{color:#bbb;}
+        .task-list::-webkit-scrollbar,.record-list::-webkit-scrollbar{width:6px;}
+        .task-list::-webkit-scrollbar-thumb,.record-list::-webkit-scrollbar{background:#667eea;border-radius:3px;}
+        .tip-text{
+            color:#ef4444;
+            font-size:14px;
+            text-align:center;
+            margin-bottom:10px;
+        }
+        .import-box{
+            width:100%;
+            margin:16px 0;
+        }
+        .import-box textarea{
+            width:100%;
+            min-height:120px;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+        .import-box button{
+            padding:8px 16px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .import-box button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .history-stats{
+            display:grid;
+            grid-template-columns: repeat(4,1fr);
+            gap:12px;
+            margin:16px 0;
+        }
+        .history-stat-item{
+            background:#f3f4f6;
+            padding:10px;
+            border-radius:10px;
+            text-align:center;
+        }
+        body.dark .history-stat-item{background:#374151;}
+        .history-stat-item .num{font-size:22px;font-weight:bold;color:#1d4ed8;}
+        body.dark .history-stat-item .num{color:#a5b4fc;}
+        .history-stat-item .lab{font-size:13px;color:#6b7280;}
+        body.dark .history-stat-item .lab{color:#ccc;}
+        .history-list{
+            max-height:300px;
+            overflow-y:auto;
+            text-align:left;
+            margin-top:12px;
+        }
+        .history-item{
+            display:flex;
+            justify-content:space-between;
+            padding:6px 8px;
+            border-bottom:1px solid #e5e7eb;
+            font-size:14px;
+        }
+        body.dark .history-item{border-color:#444;color:#ddd;}
+        .history-item .h-time{font-weight:bold;color:#1d4ed8;}
+        body.dark .history-item .h-time{color:#a5b4fc;}
+        .history-item .h-text{flex:1;margin:0 12px;}
+        .history-item .h-badge{font-size:12px;color:#9ca3af;}
+        .history-item .h-badge.late{color:#f59e0b;}
+
+        .daily-summary{
+            margin-top:30px;
+            padding:20px;
+            background:#ffffff;
+            border-radius:16px;
+            box-shadow:0 2px 8px rgba(0,0,0.06);
+            position: relative;
+            z-index: 2;
+        }
+        body.dark .daily-summary{
+            background:#2c3154;
+        }
+        .daily-summary h3{
+            font-size:18px;
+            color:#1e293b;
+            margin-bottom:12px;
+        }
+        body.dark .daily-summary h3{color:#eee;}
+        .daily-summary textarea{
+            width:100%;
+            min-height:80px;
+            padding:10px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:14px;
+            resize:vertical;
+            background:#f9fafb;
+        }
+        body.dark .daily-summary textarea{
+            background:#1e2238;
+            color:#e4e4f0;
+            border-color:#444;
+        }
+        .daily-summary .summary-actions{
+            display:flex;
+            gap:10px;
+            margin-top:10px;
+        }
+        .daily-summary .summary-actions button{
+            padding:6px 16px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:500;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .daily-summary .summary-actions .btn-save-summary{
+            background:#667eea;
+            color:#fff;
+        }
+        .daily-summary .summary-actions .btn-save-summary:hover{
+            background:#5b6fd8;
+            transform:translateY(-2px);
+        }
+        .daily-summary .summary-actions .btn-clear-summary{
+            background:#e5e7eb;
+            color:#374151;
+        }
+        .daily-summary .summary-actions .btn-clear-summary:hover{
+            background:#d1d5db;
+            transform:translateY(-2px);
+        }
+        body.dark .daily-summary .summary-actions .btn-clear-summary{
+            background:#374151;
+            color:#d1d5db;
+        }
+        body.dark .daily-summary .summary-actions .btn-clear-summary:hover{
+            background:#4b5563;
+        }
+        .summary-date-label{
+            font-size:14px;
+            color:#6b7280;
+            margin-bottom:6px;
+        }
+        body.dark .summary-date-label{color:#aaa;}
+
+        /* 铃声选择器样式 */
+        .ring-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            margin: 8px 0;
+            transition: background 0.2s;
+        }
+        body.dark .ring-option {
+            background: #2a2d4e;
+        }
+        .ring-option.selected {
+            border: 2px solid #8b5cf6;
+            background: #ede9fe;
+        }
+        body.dark .ring-option.selected {
+            background: #3b2f5e;
+            border-color: #a78bfa;
+        }
+        .ring-option .ring-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        body.dark .ring-option .ring-name {
+            color: #e4e4f0;
+        }
+        .ring-option .ring-desc {
+            font-size: 13px;
+            color: #6b7280;
+            margin-left: 12px;
+        }
+        body.dark .ring-option .ring-desc {
+            color: #b0b0c0;
+        }
+        .ring-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .ring-actions button {
+            padding: 4px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .ring-actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+        .btn-preview {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        body.dark .btn-preview {
+            background: #1e3a5f;
+            color: #93c5fd;
+        }
+        .btn-select-ring-opt {
+            background: #8b5cf6;
+            color: #fff;
+        }
+        .btn-select-ring-opt:hover {
+            background: #7c3aed;
+        }
+        .ring-current-label {
+            font-size: 14px;
+            color: #475569;
+            margin-left: 8px;
+        }
+        body.dark .ring-current-label {
+            color: #ccc;
+        }
+        /* 自定义上传样式 */
+        .upload-area {
+            margin: 16px 0;
+            padding: 16px;
+            border: 2px dashed #8b5cf6;
+            border-radius: 12px;
+            background: #f8f4ff;
+            text-align: center;
+        }
+        body.dark .upload-area {
+            background: #2a1f3a;
+            border-color: #a78bfa;
+        }
+        .upload-area input[type="file"] {
+            display: block;
+            margin: 8px auto;
+            font-size: 14px;
+        }
+        .upload-area .hint {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        body.dark .upload-area .hint {
+            color: #b0b0c0;
+        }
+        .upload-area .file-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 6px;
+        }
+        body.dark .upload-area .file-name {
+            color: #e4e4f0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="left-blue-ellipse"></div>
+    <p class="tip-text">💡 点击页面任意位置解锁声音</p>
+    <div class="top-header">
+        <h1>📚 考研精细化学习与完成记录综合闹钟💪💪</h1>
+        <div class="clock-main" id="clock"></div>
+        <div class="date-text" id="date"></div>
+        <div class="countdown-box">
+            <div class="countdown-title">🎯 27考研初试倒计时</div>
+            <div class="countdown-day-num" id="countDay">--</div>
+            <div class="countdown-desc">初试时间：2026年12月19日</div>
+        </div>
+    </div>
+    <div class="ctrl-bar">
+        <button id="switchAlarm" class="btn-open">关闭闹钟提醒</button>
+        <button id="switchDay" class="btn-day">切换A/B计划</button>
+        <button id="editPlanBtn" class="btn-edit-plan">编辑今日计划</button>
+        <button id="switchDark" class="btn-dark">深色/浅色</button>
+        <button id="fullScreenBtn" class="btn-full">全屏模式</button>
+        <button id="checkCurTask" class="btn-check">✅标记当前学习任务完成</button>
+        <button id="resetAllDone" class="btn-reset">清空今日学习打卡</button>
+        <button id="testRing" class="btn-test">测试铃声</button>
+        <button id="exportData" class="btn-save">导出全部数据(存WPS)</button>
+        <button id="openImport" class="btn-load">导入WPS数据</button>
+        <button id="historyBtn" class="btn-history">📊 查看学习历史</button>
+        <button id="selectRingBtn" class="btn-select-ring">🔔 选择铃声</button>
+    </div>
+    <div class="import-box" id="importWrap" style="display:none;">
+        <textarea id="importText" placeholder="粘贴WPS里复制的JSON数据，点下方导入"></textarea>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+            <button id="confirmImport" style="background:#1d4ed8;color:white;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;transition:all 0.2s ease;">确认导入</button>
+            <button id="closeImport" style="background:#999;color:white;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;transition:all 0.2s ease;">取消</button>
+        </div>
+    </div>
+    <div class="count-wrap">
+        <p>⏳ 当前进行任务：<span id="nowTaskShow">加载中...</span></p>
+        <p>⌛ 距离下一任务：<span id="nextCount">--</span></p>
+        <p>📋 下一任务内容：<span id="nextTaskText">加载中...</span></p>
+    </div>
+    <div class="set-wrap">
+        <div>
+            <label>音量调节：</label>
+            <input type="range" id="volSlider" min="0" max="100" value="60">
+        </div>
+        <div>
+            闹钟状态：<span id="alarmState" style="color:#10b981;font-weight:bold">已开启</span>
+        </div>
+        <div>
+            当前铃声：<span id="currentRingLabel" class="ring-current-label">风铃</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-item">
+            <div class="num" id="totalTask">0</div>
+            <div class="lab">今日学习任务</div>
+        </div>
+        <div class="stat-item">
+            <div class="num" id="doneTask">0</div>
+            <div class="lab">已完成</div>
+        </div>
+        <div class="stat-item">
+            <div class="num" id="restTask">0</div>
+            <div class="lab">剩余</div>
+        </div>
+        <div class="stat-item">
+            <div class="num" id="studyTime">0h</div>
+            <div class="lab">学习时长</div>
+        </div>
+    </div>
+    <div class="subject-wrap">
+        <h2 class="subject-title">📖 各科学习进度记录台账</h2>
+        <div class="sub-grid">
+            <div class="sub-card sub-math">
+                <div class="sub-name math-name">📐 数学｜周洋鑫高数强化</div>
+                <div class="category-tabs math-tabs">
+                    <div class="category-tab math-tab active" data-cat="课程进度">课程进度</div>
+                    <div class="category-tab math-tab" data-cat="作业">作业</div>
+                    <div class="category-tab math-tab" data-cat="预习">预习</div>
+                    <div class="category-tab math-tab" data-cat="错题">错题</div>
+                </div>
+                <div class="date-filter">
+                    <div class="date-tab" data-day="all">全部</div>
+                    <div class="date-tab active" data-day="today">今天</div>
+                    <div class="date-tab" data-day="yesterday">昨天</div>
+                    <div class="date-tab" data-day="daybefore">前天</div>
+                    <input type="date" class="custom-date" id="mathCustomDate">
+                </div>
+                <div class="sub-info">总条目：<span id="mathTotal">0</span>｜完成：<span id="mathDone">0</span>｜进度：<span id="mathPer">0%</span></div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-math" id="mathBar"></div>
+                </div>
+                <div class="record-list" id="mathList"></div>
+                <div class="add-record-row">
+                    <input type="text" id="mathInput" placeholder="内容" style="flex:2;">
+                    <input type="text" id="mathNote" placeholder="备注(可选)" class="note-input">
+                    <input type="date" id="mathDate" value="">
+                    <button class="btn-math-add" id="addMath">添加</button>
+                </div>
+            </div>
+            <div class="sub-card sub-major">
+                <div class="sub-name major-name">⚙️ 专业课｜机械原理全程班</div>
+                <div class="category-tabs major-tabs">
+                    <div class="category-tab major-tab active" data-cat="课程进度">课程进度</div>
+                    <div class="category-tab major-tab" data-cat="作业">作业</div>
+                    <div class="category-tab major-tab" data-cat="预习">预习</div>
+                    <div class="category-tab major-tab" data-cat="错题">错题</div>
+                </div>
+                <div class="date-filter">
+                    <div class="date-tab" data-day="all">全部</div>
+                    <div class="date-tab active" data-day="today">今天</div>
+                    <div class="date-tab" data-day="yesterday">昨天</div>
+                    <div class="date-tab" data-day="daybefore">前天</div>
+                    <input type="date" class="custom-date" id="majorCustomDate">
+                </div>
+                <div class="sub-info">总条目：<span id="majorTotal">0</span>｜完成：<span id="majorDone">0</span>｜进度：<span id="majorPer">0%</span></div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-major" id="majorBar"></div>
+                </div>
+                <div class="record-list" id="majorList"></div>
+                <div class="add-record-row">
+                    <input type="text" id="majorInput" placeholder="内容" style="flex:2;">
+                    <input type="text" id="majorNote" placeholder="备注(可选)" class="note-input">
+                    <input type="date" id="majorDate" value="">
+                    <button class="btn-major-add" id="addMajor">添加</button>
+                </div>
+            </div>
+            <div class="sub-card sub-english">
+                <div class="sub-name eng-name">📝 英语｜糖三角全程班</div>
+                <div class="category-tabs eng-tabs">
+                    <div class="category-tab eng-tab active" data-cat="课程进度">课程进度</div>
+                    <div class="category-tab eng-tab" data-cat="作业">作业</div>
+                    <div class="category-tab eng-tab" data-cat="预习">预习</div>
+                    <div class="category-tab eng-tab" data-cat="错题">错题</div>
+                </div>
+                <div class="date-filter">
+                    <div class="date-tab" data-day="all">全部</div>
+                    <div class="date-tab active" data-day="today">今天</div>
+                    <div class="date-tab" data-day="yesterday">昨天</div>
+                    <div class="date-tab" data-day="daybefore">前天</div>
+                    <input type="date" class="custom-date" id="engCustomDate">
+                </div>
+                <div class="sub-info">总条目：<span id="engTotal">0</span>｜完成：<span id="engDone">0</span>｜进度：<span id="engPer">0%</span></div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-eng" id="engBar"></div>
+                </div>
+                <div class="record-list" id="engList"></div>
+                <div class="add-record-row">
+                    <input type="text" id="engInput" placeholder="内容" style="flex:2;">
+                    <input type="text" id="engNote" placeholder="备注(可选)" class="note-input">
+                    <input type="date" id="engDate" value="">
+                    <button class="btn-eng-add" id="addEng">添加</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2 class="schedule-title">⏰ 今日精细化闹钟学习计划</h2>
+    <div class="task-list" id="taskBox"></div>
+    <div class="bottom-status" id="statusTip">✅ 闹钟正常运行，到达时间铃声响起提醒</div>
+
+    <!-- 每日总结区域 -->
+    <div class="daily-summary">
+        <h3>📝 今日学习总结</h3>
+        <div class="summary-date-label" id="summaryDateLabel">日期：--</div>
+        <textarea id="dailySummaryText" placeholder="写下今日的学习收获、问题或明日计划..."></textarea>
+        <div class="summary-actions">
+            <button class="btn-save-summary" id="saveSummaryBtn">💾 保存总结</button>
+            <button class="btn-clear-summary" id="clearSummaryBtn">🗑️ 清空</button>
+        </div>
+    </div>
+</div>
+<!-- 闹钟弹窗 -->
+<div class="modal" id="alertModal">
+    <div class="modal-box">
+        <h2>⏰ 学习时间到！</h2>
+        <p id="alertText"></p>
+        <button onclick="closeAlert()">朕知道了，爱妃退下吧！</button>
+    </div>
+</div>
+<!-- 计划编辑弹窗 -->
+<div class="modal" id="planEditModal">
+    <div class="modal-box">
+        <h2>📝 编辑当日学习计划</h2>
+        <div class="plan-form" id="planEditWrap"></div>
+        <button class="add-plan-line" id="addPlanRowBtn">+ 新增一行任务</button>
+        <button class="reset-plan" id="resetDefaultPlan">恢复默认计划</button>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+            <button id="savePlanBtn" style="flex:1;background:#10b981;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;transition:all 0.2s ease;">保存修改</button>
+            <button id="closePlanModal" style="flex:1;background:#6b7280;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;transition:all 0.2s ease;">取消</button>
+        </div>
+    </div>
+</div>
+<!-- 历史记录弹窗 -->
+<div class="modal" id="historyModal">
+    <div class="modal-box">
+        <h2>📊 学习历史记录</h2>
+        <div style="margin:16px 0;">
+            <label>选择日期：</label>
+            <input type="date" id="historyDate" value="">
+            <button id="exportCsvBtn" style="margin-left:12px;padding:6px 14px;background:#10b981;color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all 0.2s ease;">📤 导出CSV</button>
+        </div>
+        <div class="history-stats" id="historyStats">
+            <div class="history-stat-item"><div class="num" id="hTotal">0</div><div class="lab">学习任务</div></div>
+            <div class="history-stat-item"><div class="num" id="hLate">0</div><div class="lab">补打卡</div></div>
+            <div class="history-stat-item"><div class="num" id="hStudyTime">0h</div><div class="lab">学习时长</div></div>
+            <div class="history-stat-item"><div class="num" id="hRate">0%</div><div class="lab">完成率</div></div>
+        </div>
+        <div style="font-size:13px;color:#6b7280;margin-bottom:8px;">* 仅统计学习任务，生活/休息任务自动完成不计入</div>
+        <div class="history-list" id="historyList"></div>
+        <button onclick="document.getElementById('historyModal').style.display='none'" style="margin-top:20px;background:#6b7280;">关闭</button>
+    </div>
+</div>
+<!-- 铃声选择弹窗 -->
+<div class="modal" id="ringSelectModal">
+    <div class="modal-box">
+        <h2>🔔 选择铃声</h2>
+        <p style="font-size:15px;color:#6b7280;margin-bottom:16px;">点击「试听」播放，点击「选择」设为当前闹钟铃声。也可上传自己的音频文件。</p>
+        <div id="ringOptionsContainer"></div>
+        <!-- 自定义上传区域 -->
+        <div class="upload-area">
+            <div style="font-weight:600;color:#1e293b;margin-bottom:6px;">📁 上传自定义铃声</div>
+            <input type="file" id="customRingFile" accept="audio/*">
+            <div class="hint">支持 MP3, WAV, OGG 等常见格式</div>
+            <div id="customFileName" class="file-name" style="display:none;"></div>
+            <button id="applyCustomRing" style="margin-top:10px;padding:6px 16px;background:#10b981;color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all 0.2s;">应用自定义铃声</button>
+        </div>
+        <button onclick="document.getElementById('ringSelectModal').style.display='none'" style="margin-top:20px;background:#6b7280;">关闭</button>
+    </div>
+</div>
+
+<script>
+    // ========== 常量与计划定义 ==========
+    const PLAN_A = 'planA';
+    const PLAN_B = 'planB';
+    const PLAN_SUNDAY = 'planSunday';
+    const examDate = new Date(2026, 11, 19, 0, 0, 0);
+
+    const defaultPlanA = [
+        {t:'07:00',e:'07:25',dur:'25分钟',type:'live',text:'起床洗漱早餐，禁止刷短视频'},
+        {t:'07:25',e:'08:05',dur:'40分钟',type:'study',text:'单词40分钟：10min真题(≤30个)+20min复盘旧词；生词留存晚上回看'},
+        {t:'08:05',e:'08:30',dur:'25分钟',type:'rest',text:'短暂休息，放松大脑'},
+        {t:'08:30',e:'09:00',dur:'30分钟',type:'study',text:'数学周洋鑫高数强化：预习当日新内容'},
+        {t:'09:00',e:'09:05',dur:'5分钟',type:'rest',text:'5分钟短休'},
+        {t:'09:05',e:'11:00',dur:'115分钟',type:'study',text:'高数强化视频完整听课'},
+        {t:'11:00',e:'11:05',dur:'5分钟',type:'rest',text:'课间休息'},
+        {t:'11:05',e:'12:05',dur:'60分钟',type:'study',text:'《810题》限时刷题，严格计时'},
+        {t:'12:05',e:'12:30',dur:'25分钟',type:'study',text:'仅标记错题题号+卡点，15分钟无思路直接跳过'},
+        {t:'12:30',e:'13:20',dur:'50分钟',type:'live',text:'午饭，13:20准时上床午休'},
+        {t:'13:20',e:'14:10',dur:'50分钟',type:'rest',text:'午休30-50分钟'},
+        {t:'14:10',e:'17:10',dur:'180分钟',type:'study',text:'机械原理尚小理：课本梳理+课后习题，搭建知识框架'},
+        {t:'17:10',e:'17:15',dur:'5分钟',type:'rest',text:'放松休息'},
+        {t:'17:15',e:'17:45',dur:'30分钟',type:'study',text:'英语糖三角：复盘早上新词+阅读生词'},
+        {t:'17:45',e:'18:55',dur:'70分钟',type:'live',text:'晚饭+轻度放松'},
+        {t:'19:00',e:'20:30',dur:'90分钟',type:'study',text:'晚间整理数学错题+预习次日高数'},
+        {t:'20:30',e:'21:00',dur:'30分钟',type:'study',text:'查漏补缺，优先补专业课/英语遗留任务'},
+        {t:'21:00',e:'22:00',dur:'60分钟',type:'study',text:'英语糖三角：牛山南课程+英二阅读精读'},
+        {t:'22:00',e:'23:00',dur:'60分钟',type:'live',text:'洗漱放松，不玩手机'},
+        {t:'23:00',e:'07:00',dur:'480分钟',type:'rest',text:'睡觉休息'}
+    ];
+
+    const defaultPlanB = [
+        {t:'07:00',e:'07:25',dur:'25分钟',type:'live',text:'起床洗漱早餐，禁止刷短视频'},
+        {t:'07:25',e:'08:05',dur:'40分钟',type:'study',text:'单词40分钟：新词+复盘旧词'},
+        {t:'08:05',e:'08:30',dur:'25分钟',type:'rest',text:'短暂休息'},
+        {t:'08:30',e:'09:00',dur:'30分钟',type:'study',text:'数学周洋鑫高数强化预习'},
+        {t:'09:00',e:'09:05',dur:'5分钟',type:'rest',text:'5分钟短休'},
+        {t:'09:05',e:'11:00',dur:'115分钟',type:'study',text:'高数强化听课'},
+        {t:'11:00',e:'11:05',dur:'5分钟',type:'rest',text:'课间休息'},
+        {t:'11:05',e:'12:05',dur:'60分钟',type:'study',text:'810题限时刷题'},
+        {t:'12:05',e:'12:30',dur:'25分钟',type:'study',text:'标记错题卡点'},
+        {t:'12:30',e:'13:20',dur:'50分钟',type:'live',text:'午饭午休准备'},
+        {t:'13:20',e:'14:10',dur:'50分钟',type:'rest',text:'午休'},
+        {t:'14:10',e:'17:10',dur:'180分钟',type:'study',text:'尚小理机械原理'},
+        {t:'17:10',e:'17:15',dur:'5分钟',type:'rest',text:'休息'},
+        {t:'17:15',e:'17:45',dur:'30分钟',type:'study',text:'糖三角单词复盘'},
+        {t:'17:45',e:'18:55',dur:'70分钟',type:'live',text:'晚饭放松'},
+        {t:'19:00',e:'20:30',dur:'90分钟',type:'study',text:'整理数学错题'},
+        {t:'20:30',e:'21:00',dur:'30分钟',type:'study',text:'查漏补缺'},
+        {t:'21:00',e:'22:00',dur:'60分钟',type:'study',text:'糖三角阅读限时训练+错题'},
+        {t:'22:00',e:'23:00',dur:'60分钟',type:'live',text:'洗漱放松'},
+        {t:'23:00',e:'07:00',dur:'480分钟',type:'rest',text:'睡觉'}
+    ];
+
+    const defaultPlanSunday = [
+        {t:'08:30',e:'09:00',dur:'30分钟',type:'live',text:'起床洗漱早餐，开启轻松周日'},
+        {t:'09:00',e:'12:00',dur:'180分钟',type:'study',text:'数学作业 + 错题复盘（本周高数强化错题重做 + 810题巩固）'},
+        {t:'12:00',e:'14:00',dur:'120分钟',type:'live',text:'午饭 + 午休（充分休息）'},
+        {t:'14:00',e:'15:30',dur:'90分钟',type:'study',text:'专业课重点回顾（机械原理本周知识点串联 + 课后习题）'},
+        {t:'15:30',e:'16:30',dur:'60分钟',type:'study',text:'英语复盘（阅读精读复盘 + 本周单词回顾）'},
+        {t:'16:30',e:'18:00',dur:'90分钟',type:'live',text:'自由活动 / 散步 / 运动放松'},
+        {t:'18:00',e:'19:00',dur:'60分钟',type:'live',text:'晚饭'},
+        {t:'19:00',e:'20:30',dur:'90分钟',type:'study',text:'本周知识框架梳理 + 下周学习计划制定（全科串联）'},
+        {t:'20:30',e:'23:00',dur:'150分钟',type:'live',text:'洗漱放松，自由时间（不玩手机）'},
+        {t:'23:00',e:'07:00',dur:'480分钟',type:'rest',text:'睡觉休息（周一7点起）'}
+    ];
+
+    // ========== 全局状态 ==========
+    let audioCtx = null;
+    let audioUnlocked = false;
+    let alarmSwitch = (localStorage.getItem('alarmSwitch') !== 'false');
+    let isADayMode = (localStorage.getItem('isADayMode') !== 'false');
+    let darkMode = (localStorage.getItem('darkMode') === 'true');
+    let finishArr = [];
+    let mathRecords = JSON.parse(localStorage.getItem('mathRec')) || [];
+    let majorRecords = JSON.parse(localStorage.getItem('majorRec')) || [];
+    let engRecords = JSON.parse(localStorage.getItem('engRec')) || [];
+    let isFullScreen = false;
+
+    let planA = JSON.parse(localStorage.getItem('customPlanA')) || JSON.parse(JSON.stringify(defaultPlanA));
+    let planB = JSON.parse(localStorage.getItem('customPlanB')) || JSON.parse(JSON.stringify(defaultPlanB));
+    let planSunday = JSON.parse(localStorage.getItem('customPlanSunday')) || JSON.parse(JSON.stringify(defaultPlanSunday));
+
+    let dailySummaries = JSON.parse(localStorage.getItem('dailySummaries')) || {};
+
+    // 铃声相关
+    const RING_TYPES = {
+        chime: '风铃',
+        piano: '钢琴',
+        soft: '柔和电子',
+        water: '水滴',
+        meditation: '冥想钟',
+        custom: '自定义'
+    };
+    let currentRingType = localStorage.getItem('selectedRingType') || 'chime';
+    let customRingData = localStorage.getItem('customRingData') || null;
+    let customRingName = localStorage.getItem('customRingName') || '';
+    let ringIntervalId = null;
+
+    // 已触发闹钟持久化
+    let triggeredSet = new Set();
+
+    function loadTriggeredSet() {
+        try {
+            const stored = JSON.parse(localStorage.getItem('triggeredAlarms') || '[]');
+            triggeredSet = new Set(stored);
+        } catch(e) {
+            triggeredSet = new Set();
+        }
+    }
+
+    function saveTriggeredSet() {
+        localStorage.setItem('triggeredAlarms', JSON.stringify([...triggeredSet]));
+    }
+
+    // ========== 筛选状态持久化 ==========
+    function loadFilterState(subject, type) {
+        const key = subject + '_' + type;
+        const val = localStorage.getItem(key);
+        if (type === 'day') {
+            if (val && ['all','today','yesterday','daybefore','custom'].includes(val)) return val;
+            return 'today';
+        } else if (type === 'cat') {
+            const validCats = ['课程进度','作业','预习','错题'];
+            if (val && validCats.includes(val)) return val;
+            return '课程进度';
+        }
+        return '';
+    }
+    function saveFilterState(subject, type, value) {
+        localStorage.setItem(subject + '_' + type, value);
+    }
+    function loadCustomDate(subject) {
+        return localStorage.getItem(subject + '_custom_date') || '';
+    }
+    function saveCustomDate(subject, date) {
+        localStorage.setItem(subject + '_custom_date', date);
+    }
+
+    let mathActiveDay = loadFilterState('math', 'day');
+    let majorActiveDay = loadFilterState('major', 'day');
+    let engActiveDay = loadFilterState('eng', 'day');
+    let mathActiveCat = loadFilterState('math', 'cat');
+    let majorActiveCat = loadFilterState('major', 'cat');
+    let engActiveCat = loadFilterState('eng', 'cat');
+    let mathCustomVal = loadCustomDate('math');
+    let majorCustomVal = loadCustomDate('major');
+    let engCustomVal = loadCustomDate('eng');
+
+    // ========== 核心函数 ==========
+    function getNowPlan() {
+        const today = new Date();
+        const dayOfWeek = today.getDay();
+        if (dayOfWeek === 0) return planSunday;
+        if (dayOfWeek === 6) {
+            const basePlan = isADayMode ? planA : planB;
+            const satPlan = basePlan.map(task => ({...task}));
+            const sleepTask = satPlan.find(t => t.t === '23:00');
+            if (sleepTask) {
+                sleepTask.e = '08:30';
+                sleepTask.dur = '570分钟';
+                sleepTask.text = '睡觉休息（周六晚，周日8:30起）';
+            }
+            return satPlan;
+        }
+        return isADayMode ? planA : planB;
+    }
+
+    function getCurrentPlanType() {
+        const today = new Date();
+        const dayOfWeek = today.getDay();
+        if (dayOfWeek === 0) return PLAN_SUNDAY;
+        return isADayMode ? PLAN_A : PLAN_B;
+    }
+
+    function loadFinishArr() {
+        const raw = localStorage.getItem('finishRecord');
+        if (raw) {
+            try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    if (typeof parsed[0] === 'string') {
+                        finishArr = parsed.map(t => ({ planType: PLAN_A, time: t, date: getToday() }));
+                    } else {
+                        finishArr = parsed.map(f => {
+                            if (!f.date) f.date = getToday();
+                            return f;
+                        });
+                    }
+                } else {
+                    finishArr = [];
+                }
+            } catch (e) { finishArr = []; }
+        } else {
+            finishArr = [];
+        }
+    }
+
+    function getToday() { return getDateStr(0); }
+    function getYesterday() { return getDateStr(1); }
+    function getDaybefore() { return getDateStr(2); }
+
+    function getDateStr(offset = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() - offset);
+        const y = d.getFullYear();
+        const mo = String(d.getMonth()+1).padStart(2,'0');
+        const da = String(d.getDate()).padStart(2,'0');
+        return `${y}-${mo}-${da}`;
+    }
+
+    function time2Min(str) {
+        if (!str || !/^\d{1,2}:\d{2}$/.test(str)) return NaN;
+        const [h, m] = str.split(':').map(Number);
+        return h * 60 + m;
+    }
+
+    function getTimeDiff(t1, t2) {
+        const m1 = time2Min(t1);
+        const m2 = time2Min(t2);
+        if (isNaN(m1) || isNaN(m2)) return 0;
+        if (m2 < m1) return m2 + 1440 - m1;
+        return m2 - m1;
+    }
+
+    function getCurTimeStr() {
+        const d = new Date();
+        const h = String(d.getHours()).padStart(2,'0');
+        const m = String(d.getMinutes()).padStart(2,'0');
+        return `${h}:${m}`;
+    }
+
+    function isTimeInRange(nowMin, startMin, endMin) {
+        if (isNaN(nowMin) || isNaN(startMin) || isNaN(endMin)) return false;
+        if (startMin <= endMin) {
+            return nowMin >= startMin && nowMin < endMin;
+        } else {
+            return nowMin >= startMin || nowMin < endMin;
+        }
+    }
+
+    function isTaskDone(planType, time) {
+        const todayStr = getToday();
+        return finishArr.some(f => f.planType === planType && f.time === time && f.date === todayStr);
+    }
+
+    function isTaskLate(planType, time) {
+        const plan = getNowPlan();
+        const task = plan.find(item => item.t === time);
+        if (!task) return false;
+        const nowMin = time2Min(getCurTimeStr());
+        const sMin = time2Min(task.t);
+        const eMin = time2Min(task.e);
+        if (isTimeInRange(nowMin, sMin, eMin)) return false;
+        if (sMin <= eMin) {
+            return nowMin >= eMin;
+        } else {
+            return nowMin >= eMin && nowMin < sMin;
+        }
+    }
+
+    function toggleTaskDone(planType, time) {
+        const plan = getNowPlan();
+        const task = plan.find(t => t.t === time);
+        if (!task || task.type !== 'study') {
+            alert('生活/休息任务会自动完成，无需手动打卡');
+            return;
+        }
+        const todayStr = getToday();
+        const existingIndex = finishArr.findIndex(f => f.planType === planType && f.time === time && f.date === todayStr);
+        if (existingIndex !== -1) {
+            finishArr.splice(existingIndex, 1);
+        } else {
+            const late = isTaskLate(planType, time);
+            finishArr.push({ planType, time, date: todayStr, late });
+        }
+        localStorage.setItem('finishRecord', JSON.stringify(finishArr));
+        renderTaskList();
+    }
+
+    // ========== 闹钟定时器 ==========
+    let scheduledTimers = [];
+
+    function scheduleAlarms() {
+        scheduledTimers.forEach(t => clearTimeout(t));
+        scheduledTimers = [];
+
+        const plan = getNowPlan();
+        const now = new Date();
+        const todayStr = getToday();
+        const curPlanType = getCurrentPlanType();
+
+        plan.forEach(item => {
+            const taskTime = new Date();
+            const [h, m] = item.t.split(':').map(Number);
+            taskTime.setHours(h, m, 0, 0);
+            if (taskTime <= now) return;
+            const delay = taskTime.getTime() - now.getTime();
+            const key = todayStr + '_' + curPlanType + '_' + item.t;
+            // 如果已经触发过，不再设置定时器
+            if (triggeredSet.has(key)) return;
+            const timer = setTimeout(() => {
+                if (!triggeredSet.has(key) && alarmSwitch) {
+                    triggeredSet.add(key);
+                    saveTriggeredSet();
+                    showAlert(item.text);
+                }
+            }, delay);
+            scheduledTimers.push(timer);
+        });
+    }
+
+    // ========== 渲染任务列表 ==========
+    function renderTaskList() {
+        const box = document.getElementById('taskBox');
+        box.innerHTML = '';
+        const plan = getNowPlan();
+        const curPlanType = getCurrentPlanType();
+        const curTime = getCurTimeStr();
+        const nowMin = time2Min(curTime);
+
+        plan.forEach(item => {
+            const sMin = time2Min(item.t);
+            const eMin = time2Min(item.e);
+            let cls = `task-item task-${item.type}`;
+            let actionHtml = '';
+            let status = '';
+
+            if (sMin <= eMin) {
+                if (nowMin < sMin) status = 'future';
+                else if (nowMin < eMin) status = 'running';
+                else status = 'done';
+            } else {
+                if (nowMin >= sMin || nowMin < eMin) {
+                    status = 'running';
+                } else {
+                    status = 'future';
+                }
+            }
+
+            if (item.type === 'study') {
+                const done = isTaskDone(curPlanType, item.t);
+                const finishRec = finishArr.find(f => f.planType === curPlanType && f.time === item.t && f.date === getToday());
+                const isLate = finishRec ? !!finishRec.late : false;
+
+                if (done) {
+                    cls += ' task-done';
+                    const toggleClass = 'task-toggle done';
+                    const badge = isLate ? '⏰补' : '✅';
+                    actionHtml = `<span class="${toggleClass}" data-plan="${curPlanType}" data-time="${item.t}">取消完成 <span class="badge">${badge}</span></span>`;
+                } else if (status === 'running') {
+                    cls += ' task-running';
+                    actionHtml = `<span class="task-toggle" data-plan="${curPlanType}" data-time="${item.t}">完成</span>`;
+                } else if (status === 'done') {
+                    cls += ' task-past';
+                    actionHtml = `<span class="task-toggle" data-plan="${curPlanType}" data-time="${item.t}">完成</span>`;
+                } else {
+                    actionHtml = `<span class="task-future-label">未开始</span>`;
+                }
+            } else {
+                if (status === 'running') {
+                    cls += ' task-running';
+                    actionHtml = `<span class="task-auto-done-label">⏳ 进行中</span>`;
+                } else if (status === 'done') {
+                    cls += ' task-done';
+                    actionHtml = `<span class="task-auto-done-label">✅ 已完成</span>`;
+                } else {
+                    actionHtml = `<span class="task-future-label">未开始</span>`;
+                }
+            }
+
+            const div = document.createElement('div');
+            div.className = cls;
+            div.innerHTML = `
+                <div class="task-time">${item.t} ~ ${item.e}</div>
+                <div class="task-text">${item.text}</div>
+                <div class="task-tag">${item.dur}</div>
+                ${actionHtml}
+            `;
+            box.appendChild(div);
+        });
+
+        box.querySelectorAll('.task-toggle').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const planType = this.dataset.plan;
+                const time = this.dataset.time;
+                toggleTaskDone(planType, time);
+            });
+        });
+
+        calcStat();
+    }
+
+    function calcStat() {
+        const plan = getNowPlan();
+        const curPlanType = getCurrentPlanType();
+        const studyTasks = plan.filter(item => item.type === 'study');
+        const total = studyTasks.length;
+        const done = studyTasks.filter(item => isTaskDone(curPlanType, item.t)).length;
+        const rest = total - done;
+        let studyMin = 0;
+        studyTasks.forEach(it => {
+            if (isTaskDone(curPlanType, it.t)) {
+                studyMin += getTimeDiff(it.t, it.e);
+            }
+        });
+        const sh = Math.floor(studyMin / 60);
+        const sm = studyMin % 60;
+        document.getElementById('totalTask').innerText = total;
+        document.getElementById('doneTask').innerText = done;
+        document.getElementById('restTask').innerText = rest;
+        document.getElementById('studyTime').innerText = `${sh}h${sm > 0 ? sm : 'm'}`;
+    }
+
+    // ========== 更新时钟 ==========
+    function updateClock() {
+        const d = new Date();
+        const h = String(d.getHours()).padStart(2,'0');
+        const m = String(d.getMinutes()).padStart(2,'0');
+        const s = String(d.getSeconds()).padStart(2,'0');
+        document.getElementById('clock').innerText = `${h}:${m}:${s}`;
+        const y = d.getFullYear();
+        const mo = String(d.getMonth()+1).padStart(2,'0');
+        const da = String(d.getDate()).padStart(2,'0');
+        const weekArr = ['日','一','二','三','四','五','六'];
+        const wk = weekArr[d.getDay()];
+        document.getElementById('date').innerText = `${y}年${mo}月${da} 星期${wk}`;
+        updateCountInfo();
+        updateCountDay();
+    }
+
+    // ========== 更新倒计时和下一步信息 ==========
+    function updateCountDay() {
+        const el = document.getElementById('countDay');
+        if (!el) return;
+        const now = new Date();
+        const diffMs = examDate - now;
+        if (isNaN(diffMs) || diffMs <= 0) {
+            el.innerText = '考研已结束';
+            return;
+        }
+        const dayNum = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        el.innerText = dayNum + ' 天';
+    }
+
+    function updateCountInfo() {
+        const plan = getNowPlan();
+        const now = getCurTimeStr();
+        const nowMin = time2Min(now);
+
+        let currentTask = null;
+        let currentIndex = -1;
+        for (let i = 0; i < plan.length; i++) {
+            const it = plan[i];
+            const s = time2Min(it.t);
+            const e = time2Min(it.e);
+            if (isTimeInRange(nowMin, s, e)) {
+                currentTask = it;
+                currentIndex = i;
+                break;
+            }
+        }
+
+        document.getElementById('nowTaskShow').innerText = currentTask ? currentTask.text : '暂无';
+
+        let nextItem = null;
+        if (currentTask && currentIndex !== -1) {
+            for (let i = currentIndex + 1; i < plan.length; i++) {
+                const it = plan[i];
+                if (time2Min(it.t) > nowMin) {
+                    nextItem = it;
+                    break;
+                }
+            }
+            if (!nextItem) {
+                const s = time2Min(currentTask.t);
+                const e = time2Min(currentTask.e);
+                if (s > e && nowMin < e) {
+                    for (let i = 0; i <= currentIndex; i++) {
+                        const it = plan[i];
+                        if (time2Min(it.t) > nowMin && it.t !== currentTask.t) {
+                            nextItem = it;
+                            break;
+                        }
+                    }
+                }
+            }
+        } else {
+            for (let i = 0; i < plan.length; i++) {
+                const it = plan[i];
+                if (time2Min(it.t) > nowMin) {
+                    nextItem = it;
+                    break;
+                }
+            }
+        }
+
+        if (nextItem) {
+            const diff = getTimeDiff(now, nextItem.t);
+            const hh = Math.floor(diff / 60);
+            const mm = diff % 60;
+            document.getElementById('nextCount').innerText = `${hh > 0 ? hh + '小时' : ''}${mm > 0 ? mm + '分钟' : '0分钟'}`;
+            document.getElementById('nextTaskText').innerText = nextItem.text;
+        } else {
+            document.getElementById('nextCount').innerText = '--';
+            document.getElementById('nextTaskText').innerText = '今日所有任务已完成';
+        }
+    }
+
+    // ============================================================
+    // ========== 🎵 铃声引擎 ==========
+    // ============================================================
+    function playRing(type) {
+        stopRing();
+        const vol = Number(document.getElementById('volSlider').value) / 100;
+
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+
+        if (type === 'custom' && customRingData) {
+            const audio = new Audio(customRingData);
+            audio.loop = true;
+            audio.volume = vol;
+            audio.play().catch(e => console.warn('自定义铃声播放失败', e));
+            ringIntervalId = { type: 'custom', audio: audio };
+            return;
+        }
+
+        const playNote = (freq, duration, startTime, volumeScale = 1.0) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            const now = audioCtx.currentTime + (startTime || 0);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(vol * 0.4 * volumeScale, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+            return { osc, gain };
+        };
+
+        let intervalId = null;
+        let idx = 0;
+
+        switch (type) {
+            case 'chime':
+                const melody = [523, 659, 784, 1047];
+                intervalId = setInterval(() => {
+                    playNote(melody[idx % melody.length], 0.25);
+                    idx++;
+                }, 320);
+                break;
+            case 'piano':
+                const pianoMelody = [523, 659, 784];
+                intervalId = setInterval(() => {
+                    playNote(pianoMelody[idx % pianoMelody.length], 0.20);
+                    idx++;
+                }, 240);
+                break;
+            case 'soft':
+                const softTones = [440, 659];
+                intervalId = setInterval(() => {
+                    playNote(softTones[idx % 2], 0.30);
+                    idx++;
+                }, 380);
+                break;
+            case 'water':
+                intervalId = setInterval(() => {
+                    const freq = 1500 + Math.random() * 800;
+                    const dur = 0.08 + Math.random() * 0.06;
+                    playNote(freq, dur, 0, 0.6);
+                }, 200 + Math.random() * 300);
+                break;
+            case 'meditation':
+                let count = 0;
+                intervalId = setInterval(() => {
+                    playNote(432, 1.2, 0, 0.5);
+                    if (count % 2 === 0) {
+                        playNote(864, 0.8, 0.1, 0.15);
+                    }
+                    count++;
+                }, 2000);
+                break;
+            default:
+                intervalId = setInterval(() => {
+                    playNote(523, 0.2);
+                }, 500);
+        }
+
+        ringIntervalId = { type: 'synthetic', id: intervalId };
+    }
+
+    function stopRing() {
+        if (ringIntervalId) {
+            if (ringIntervalId.type === 'synthetic' && ringIntervalId.id) {
+                clearInterval(ringIntervalId.id);
+            } else if (ringIntervalId.type === 'custom' && ringIntervalId.audio) {
+                ringIntervalId.audio.pause();
+                ringIntervalId.audio.currentTime = 0;
+            }
+            ringIntervalId = null;
+        }
+    }
+
+    function playCurrentRing() {
+        const type = currentRingType === 'custom' && customRingData ? 'custom' : currentRingType;
+        playRing(type);
+    }
+
+    function playSoftRing() {
+        playCurrentRing();
+    }
+
+    // ========== 🛑 闹钟弹窗（已修改，支持原生安卓闹钟） ==========
+    function showAlert(text) {
+        if (!alarmSwitch) return;
+        if (document.getElementById('alertModal').style.display === 'flex') return;
+        document.getElementById('alertText').innerText = text;
+        document.getElementById('alertModal').style.display = 'flex';
+
+        // ★ 优先调用安卓原生闹钟（锁屏也能响）
+        if (window.AndroidAlarm) {
+            window.AndroidAlarm.playAlarm(text);
+        } else {
+            // 在普通浏览器打开时，使用网页音频作为备用
+            playCurrentRing();
+        }
+
+        // 推送通知（保持原样）
+        if ('Notification' in window) {
+            if (Notification.permission === 'granted') {
+                new Notification('学习提醒', { body: text });
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission();
+            }
+        }
+    }
+
+    function closeAlert() {
+        document.getElementById('alertModal').style.display = 'none';
+        stopRing();   // 停掉网页音频（备用）
+        // ★ 关闭安卓原生闹钟
+        if (window.AndroidAlarm) {
+            window.AndroidAlarm.stopAlarm();
+        }
+    }
+
+    // ========== 检查并触发过期闹钟（用于页面恢复） ==========
+    function checkAndTriggerMissedAlarms() {
+        if (!alarmSwitch) return;
+        const now = getCurTimeStr();
+        const plan = getNowPlan();
+        const curPlanType = getCurrentPlanType();
+        const todayStr = getToday();
+
+        plan.forEach(item => {
+            const key = todayStr + '_' + curPlanType + '_' + item.t;
+            if (triggeredSet.has(key)) return; // 已触发跳过
+            // 检查当前时间是否已经过了该任务的开始时间（且未触发）
+            const taskMin = time2Min(item.t);
+            const nowMin = time2Min(now);
+            // 如果当前时间 >= 任务开始时间（且任务还在今天），认为应该触发
+            // 但也要考虑跨午夜任务，这里简化为：如果当前时间在任务开始时间之后，且任务未完成（不是学习任务可能已完成），则触发
+            // 更准确的：检查任务是否已经处于"进行中"或"已结束"状态，但我们只对未触发且时间已过的触发
+            // 简单判断：如果 nowMin >= taskMin 且任务时间在今天，触发
+            // 但要避免循环触发，只在页面恢复时检查一次
+            if (nowMin >= taskMin) {
+                // 但还要确保任务还没结束（如果任务已经结束，但用户没打卡，仍然提醒，我们允许）
+                // 所以只要时间到了就触发
+                triggeredSet.add(key);
+                saveTriggeredSet();
+                showAlert(item.text);
+            }
+        });
+    }
+
+    function checkAlarmTime() {
+        if (!alarmSwitch) return;
+        const now = getCurTimeStr();
+        const plan = getNowPlan();
+        const curPlanType = getCurrentPlanType();
+        const todayStr = getToday();
+        plan.forEach(item => {
+            const key = todayStr + '_' + curPlanType + '_' + item.t;
+            if (item.t === now && !triggeredSet.has(key)) {
+                triggeredSet.add(key);
+                saveTriggeredSet();
+                showAlert(item.text);
+            }
+        });
+    }
+
+    // ========== 铃声选择器 UI ==========
+    function renderRingSelector() {
+        const container = document.getElementById('ringOptionsContainer');
+        container.innerHTML = '';
+        const ringList = [
+            { id: 'chime', name: '风铃', desc: '上行琶音，清脆空灵' },
+            { id: 'piano', name: '钢琴', desc: '轻快三连音，活泼明亮' },
+            { id: 'soft', name: '柔和电子', desc: '两音交替，平滑温和' },
+            { id: 'water', name: '水滴', desc: '随机高频短音，自然清新' },
+            { id: 'meditation', name: '冥想钟', desc: '低频长音，悠扬舒缓' }
+        ];
+
+        if (customRingData) {
+            ringList.push({ id: 'custom', name: '自定义', desc: customRingName || '已上传音频' });
+        }
+
+        ringList.forEach(ring => {
+            const div = document.createElement('div');
+            div.className = 'ring-option' + (currentRingType === ring.id ? ' selected' : '');
+            div.innerHTML = `
+                <div>
+                    <span class="ring-name">${ring.name}</span>
+                    <span class="ring-desc">${ring.desc}</span>
+                </div>
+                <div class="ring-actions">
+                    <button class="btn-preview" data-ring="${ring.id}">试听</button>
+                    <button class="btn-select-ring-opt" data-ring="${ring.id}">选择</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+
+        container.querySelectorAll('.btn-preview').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = this.dataset.ring;
+                stopRing();
+                playRing(id);
+                setTimeout(() => { stopRing(); }, 5000);
+            });
+        });
+
+        container.querySelectorAll('.btn-select-ring-opt').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = this.dataset.ring;
+                currentRingType = id;
+                localStorage.setItem('selectedRingType', id);
+                document.querySelectorAll('.ring-option').forEach(el => el.classList.remove('selected'));
+                this.closest('.ring-option').classList.add('selected');
+                document.getElementById('currentRingLabel').textContent = RING_TYPES[id] || id;
+                document.getElementById('ringSelectModal').style.display = 'none';
+                stopRing();
+            });
+        });
+    }
+
+    document.getElementById('customRingFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const fileName = document.getElementById('customFileName');
+        fileName.style.display = 'block';
+        fileName.textContent = '已选择：' + file.name;
+    });
+
+    document.getElementById('applyCustomRing').addEventListener('click', function() {
+        const fileInput = document.getElementById('customRingFile');
+        const file = fileInput.files[0];
+        if (!file) {
+            alert('请先选择一个音频文件');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const dataUrl = ev.target.result;
+            try {
+                customRingData = dataUrl;
+                customRingName = file.name;
+                localStorage.setItem('customRingData', dataUrl);
+                localStorage.setItem('customRingName', file.name);
+                currentRingType = 'custom';
+                localStorage.setItem('selectedRingType', 'custom');
+                document.getElementById('currentRingLabel').textContent = '自定义: ' + file.name;
+                alert('自定义铃声已应用！');
+                renderRingSelector();
+                document.getElementById('customFileName').style.display = 'none';
+                fileInput.value = '';
+            } catch(e) {
+                alert('文件过大或格式不支持，请尝试较小文件');
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById('selectRingBtn').onclick = function() {
+        renderRingSelector();
+        document.getElementById('ringSelectModal').style.display = 'flex';
+    };
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            // 页面恢复可见时，重新调度闹钟并检查遗漏
+            scheduleAlarms();
+            checkAndTriggerMissedAlarms();
+        }
+    });
+
+    document.addEventListener('click', () => {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+    });
+
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+
+    // ========== 任务操作 ==========
+    function getCurTaskTime() {
+        const plan = getNowPlan();
+        const now = getCurTimeStr();
+        const nowMin = time2Min(now);
+        for (let i = 0; i < plan.length; i++) {
+            const it = plan[i];
+            const s = time2Min(it.t);
+            const e = time2Min(it.e);
+            if (isTimeInRange(nowMin, s, e)) {
+                return it.t;
+            }
+        }
+        return '';
+    }
+
+    function isTaskOver(taskT) {
+        const plan = getNowPlan();
+        const target = plan.find(x => x.t === taskT);
+        if (!target) return true;
+        const nowMin = time2Min(getCurTimeStr());
+        const s = time2Min(target.t);
+        const e = time2Min(target.e);
+        if (isTimeInRange(nowMin, s, e)) return false;
+        return true;
+    }
+
+    document.getElementById('checkCurTask').onclick = () => {
+        const t = getCurTaskTime();
+        if (!t) {
+            alert('当前没有进行中的任务');
+            return;
+        }
+        const plan = getNowPlan();
+        const task = plan.find(item => item.t === t);
+        if (!task || task.type !== 'study') {
+            alert('当前任务为生活/休息，无需打卡，会自动完成');
+            return;
+        }
+        if (isTaskOver(t)) {
+            alert('当前任务已结束，如需补打卡，请直接在任务列表中点击「完成」按钮。');
+            return;
+        }
+        const planType = getCurrentPlanType();
+        if (isTaskDone(planType, t)) return alert('该任务已标记完成');
+        finishArr.push({ planType, time: t, date: getToday(), late: false });
+        localStorage.setItem('finishRecord', JSON.stringify(finishArr));
+        renderTaskList();
+    };
+
+    document.getElementById('resetAllDone').onclick = () => {
+        if (confirm('确认清空今日所有学习完成记录？不可恢复')) {
+            const todayStr = getToday();
+            finishArr = finishArr.filter(f => f.date !== todayStr);
+            localStorage.setItem('finishRecord', JSON.stringify(finishArr));
+            renderTaskList();
+        }
+    };
+
+    document.getElementById('testRing').onclick = () => {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+        playCurrentRing();
+        setTimeout(() => stopRing(), 5000);
+    };
+
+    // ========== 控制栏 ==========
+    document.getElementById('switchAlarm').onclick = () => {
+        alarmSwitch = !alarmSwitch;
+        localStorage.setItem('alarmSwitch', String(alarmSwitch));
+        const btn = document.getElementById('switchAlarm');
+        const stateText = document.getElementById('alarmState');
+        const tip = document.getElementById('statusTip');
+        if (alarmSwitch) {
+            btn.innerText = '关闭闹钟提醒';
+            btn.className = 'btn-open';
+            stateText.innerText = '已开启';
+            stateText.style.color = '#10b981';
+            tip.innerText = '✅ 闹钟正常运行，到达时间铃声响起提醒';
+        } else {
+            btn.innerText = '开启闹钟提醒';
+            btn.className = 'btn-close';
+            stateText.innerText = '已关闭';
+            stateText.style.color = '#ef4444';
+            tip.innerText = '❌ 闹钟已关闭，不再提醒';
+            closeAlert();
+        }
+    };
+
+    document.getElementById('switchDay').onclick = () => {
+        isADayMode = !isADayMode;
+        localStorage.setItem('isADayMode', String(isADayMode));
+        triggeredSet.clear(); // 切换计划时清空触发记录，避免逻辑混乱
+        saveTriggeredSet();
+        document.getElementById('switchDay').innerText = isADayMode ? '切换B日复盘' : '切换A日新课';
+        renderTaskList();
+        scheduleAlarms();
+    };
+
+    document.getElementById('switchDark').onclick = () => {
+        darkMode = !darkMode;
+        localStorage.setItem('darkMode', String(darkMode));
+        document.body.classList.toggle('dark');
+    };
+
+    const volSlider = document.getElementById('volSlider');
+    volSlider.oninput = () => {
+        localStorage.setItem('volVal', volSlider.value);
+    };
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.webkitRequestFullscreen) {
+                document.documentElement.webkitRequestFullscreen();
+            }
+            isFullScreen = true;
+            document.getElementById('fullScreenBtn').innerText = '退出全屏';
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+            isFullScreen = false;
+            document.getElementById('fullScreenBtn').innerText = '全屏模式';
+        }
+    }
+    document.getElementById('fullScreenBtn').onclick = toggleFullScreen;
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isFullScreen) toggleFullScreen();
+    });
+    document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) { isFullScreen = true; document.getElementById('fullScreenBtn').innerText = '退出全屏'; }
+        else { isFullScreen = false; document.getElementById('fullScreenBtn').innerText = '全屏模式'; }
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+        if (document.webkitFullscreenElement) { isFullScreen = true; document.getElementById('fullScreenBtn').innerText = '退出全屏'; }
+        else { isFullScreen = false; document.getElementById('fullScreenBtn').innerText = '全屏模式'; }
+    });
+
+    // ========== 台账通用函数 ==========
+    function filterRecords(records, cat, day, customDate) {
+        return records.filter(r => {
+            if (r.category !== cat) return false;
+            let matchDay = true;
+            const todayStr = getToday();
+            const yesterdayStr = getYesterday();
+            const daybeforeStr = getDaybefore();
+            if (day === 'today') matchDay = r.date === todayStr;
+            else if (day === 'yesterday') matchDay = r.date === yesterdayStr;
+            else if (day === 'daybefore') matchDay = r.date === daybeforeStr;
+            else if (customDate && customDate !== '') matchDay = r.date === customDate;
+            return matchDay;
+        });
+    }
+
+    // ========== 台账渲染 ==========
+    function renderMath() {
+        const customDate = mathCustomVal;
+        const filtered = filterRecords(mathRecords, mathActiveCat, mathActiveDay, customDate);
+        const total = filtered.length;
+        const done = filtered.filter(r => r.done).length;
+        const per = total === 0 ? 0 : Math.round((done/total)*100);
+        document.getElementById('mathTotal').innerText = total;
+        document.getElementById('mathDone').innerText = done;
+        document.getElementById('mathPer').innerText = per + '%';
+        document.getElementById('mathBar').style.width = per + '%';
+        const box = document.getElementById('mathList');
+        box.innerHTML = '';
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'record-item ' + (item.done ? 'done' : '');
+            let noteHtml = item.note ? `<span class="record-note">📌 ${item.note}</span>` : '';
+            div.innerHTML = `
+                <div class="record-content"><span>${item.content}</span><span class="record-date">${item.date}</span>${noteHtml}</div>
+                <div class="record-actions">
+                    <span class="finish-record" data-sub="math" data-id="${item.id}">${item.done ? '✅' : '完成'}</span>
+                    <span class="del-record" data-sub="math" data-id="${item.id}">删除</span>
+                </div>
+            `;
+            box.appendChild(div);
+        });
+    }
+
+    document.querySelectorAll('.math-tabs .category-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.math-tabs .category-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            mathActiveCat = tab.dataset.cat;
+            saveFilterState('math', 'cat', mathActiveCat);
+            renderMath();
+        };
+    });
+    document.querySelectorAll('.sub-math .date-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.sub-math .date-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const day = tab.dataset.day;
+            mathActiveDay = day;
+            if (day !== 'custom') {
+                mathCustomVal = '';
+                document.getElementById('mathCustomDate').value = '';
+            }
+            saveFilterState('math', 'day', day);
+            renderMath();
+        };
+    });
+    document.getElementById('mathCustomDate').addEventListener('change', (e) => {
+        mathCustomVal = e.target.value;
+        mathActiveDay = 'custom';
+        document.querySelectorAll('.sub-math .date-tab').forEach(t => t.classList.remove('active'));
+        saveFilterState('math', 'day', 'custom');
+        saveCustomDate('math', mathCustomVal);
+        renderMath();
+    });
+
+    document.getElementById('addMath').onclick = () => {
+        const val = document.getElementById('mathInput').value.trim();
+        if (!val) return alert('请输入内容');
+        const note = document.getElementById('mathNote').value.trim();
+        const dateVal = document.getElementById('mathDate').value || getToday();
+        mathRecords.push({ id: Date.now(), content: val, note: note, category: mathActiveCat, date: dateVal, done: false });
+        localStorage.setItem('mathRec', JSON.stringify(mathRecords));
+        document.getElementById('mathInput').value = '';
+        document.getElementById('mathNote').value = '';
+        document.getElementById('mathDate').value = getToday();
+        renderMath();
+    };
+
+    function renderMajor() {
+        const customDate = majorCustomVal;
+        const filtered = filterRecords(majorRecords, majorActiveCat, majorActiveDay, customDate);
+        const total = filtered.length;
+        const done = filtered.filter(r => r.done).length;
+        const per = total === 0 ? 0 : Math.round((done/total)*100);
+        document.getElementById('majorTotal').innerText = total;
+        document.getElementById('majorDone').innerText = done;
+        document.getElementById('majorPer').innerText = per + '%';
+        document.getElementById('majorBar').style.width = per + '%';
+        const box = document.getElementById('majorList');
+        box.innerHTML = '';
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'record-item ' + (item.done ? 'done' : '');
+            let noteHtml = item.note ? `<span class="record-note">📌 ${item.note}</span>` : '';
+            div.innerHTML = `
+                <div class="record-content"><span>${item.content}</span><span class="record-date">${item.date}</span>${noteHtml}</div>
+                <div class="record-actions">
+                    <span class="finish-record" data-sub="major" data-id="${item.id}">${item.done ? '✅' : '完成'}</span>
+                    <span class="del-record" data-sub="major" data-id="${item.id}">删除</span>
+                </div>
+            `;
+            box.appendChild(div);
+        });
+    }
+
+    document.querySelectorAll('.major-tabs .category-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.major-tabs .category-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            majorActiveCat = tab.dataset.cat;
+            saveFilterState('major', 'cat', majorActiveCat);
+            renderMajor();
+        };
+    });
+    document.querySelectorAll('.sub-major .date-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.sub-major .date-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const day = tab.dataset.day;
+            majorActiveDay = day;
+            if (day !== 'custom') {
+                majorCustomVal = '';
+                document.getElementById('majorCustomDate').value = '';
+            }
+            saveFilterState('major', 'day', day);
+            renderMajor();
+        };
+    });
+    document.getElementById('majorCustomDate').addEventListener('change', (e) => {
+        majorCustomVal = e.target.value;
+        majorActiveDay = 'custom';
+        document.querySelectorAll('.sub-major .date-tab').forEach(t => t.classList.remove('active'));
+        saveFilterState('major', 'day', 'custom');
+        saveCustomDate('major', majorCustomVal);
+        renderMajor();
+    });
+
+    document.getElementById('addMajor').onclick = () => {
+        const val = document.getElementById('majorInput').value.trim();
+        if (!val) return alert('请输入内容');
+        const note = document.getElementById('majorNote').value.trim();
+        const dateVal = document.getElementById('majorDate').value || getToday();
+        majorRecords.push({ id: Date.now(), content: val, note: note, category: majorActiveCat, date: dateVal, done: false });
+        localStorage.setItem('majorRec', JSON.stringify(majorRecords));
+        document.getElementById('majorInput').value = '';
+        document.getElementById('majorNote').value = '';
+        document.getElementById('majorDate').value = getToday();
+        renderMajor();
+    };
+
+    function renderEng() {
+        const customDate = engCustomVal;
+        const filtered = filterRecords(engRecords, engActiveCat, engActiveDay, customDate);
+        const total = filtered.length;
+        const done = filtered.filter(r => r.done).length;
+        const per = total === 0 ? 0 : Math.round((done/total)*100);
+        document.getElementById('engTotal').innerText = total;
+        document.getElementById('engDone').innerText = done;
+        document.getElementById('engPer').innerText = per + '%';
+        document.getElementById('engBar').style.width = per + '%';
+        const box = document.getElementById('engList');
+        box.innerHTML = '';
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'record-item ' + (item.done ? 'done' : '');
+            let noteHtml = item.note ? `<span class="record-note">📌 ${item.note}</span>` : '';
+            div.innerHTML = `
+                <div class="record-content"><span>${item.content}</span><span class="record-date">${item.date}</span>${noteHtml}</div>
+                <div class="record-actions">
+                    <span class="finish-record" data-sub="eng" data-id="${item.id}">${item.done ? '✅' : '完成'}</span>
+                    <span class="del-record" data-sub="eng" data-id="${item.id}">删除</span>
+                </div>
+            `;
+            box.appendChild(div);
+        });
+    }
+
+    document.querySelectorAll('.eng-tabs .category-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.eng-tabs .category-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            engActiveCat = tab.dataset.cat;
+            saveFilterState('eng', 'cat', engActiveCat);
+            renderEng();
+        };
+    });
+    document.querySelectorAll('.sub-english .date-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.sub-english .date-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const day = tab.dataset.day;
+            engActiveDay = day;
+            if (day !== 'custom') {
+                engCustomVal = '';
+                document.getElementById('engCustomDate').value = '';
+            }
+            saveFilterState('eng', 'day', day);
+            renderEng();
+        };
+    });
+    document.getElementById('engCustomDate').addEventListener('change', (e) => {
+        engCustomVal = e.target.value;
+        engActiveDay = 'custom';
+        document.querySelectorAll('.sub-english .date-tab').forEach(t => t.classList.remove('active'));
+        saveFilterState('eng', 'day', 'custom');
+        saveCustomDate('eng', engCustomVal);
+        renderEng();
+    });
+
+    document.getElementById('addEng').onclick = () => {
+        const val = document.getElementById('engInput').value.trim();
+        if (!val) return alert('请输入内容');
+        const note = document.getElementById('engNote').value.trim();
+        const dateVal = document.getElementById('engDate').value || getToday();
+        engRecords.push({ id: Date.now(), content: val, note: note, category: engActiveCat, date: dateVal, done: false });
+        localStorage.setItem('engRec', JSON.stringify(engRecords));
+        document.getElementById('engInput').value = '';
+        document.getElementById('engNote').value = '';
+        document.getElementById('engDate').value = getToday();
+        renderEng();
+    };
+
+    // ========== 台账事件委托 ==========
+    document.body.addEventListener('click', function(e) {
+        const target = e.target;
+        if (target.classList.contains('finish-record')) {
+            const sub = target.dataset.sub;
+            const id = Number(target.dataset.id);
+            let arr;
+            if (sub === 'math') arr = mathRecords;
+            else if (sub === 'major') arr = majorRecords;
+            else if (sub === 'eng') arr = engRecords;
+            const rec = arr.find(r => r.id === id);
+            if (rec) {
+                rec.done = !rec.done;
+                localStorage.setItem(sub + 'Rec', JSON.stringify(arr));
+                if (sub === 'math') renderMath();
+                else if (sub === 'major') renderMajor();
+                else if (sub === 'eng') renderEng();
+            }
+        }
+        if (target.classList.contains('del-record')) {
+            const sub = target.dataset.sub;
+            const id = Number(target.dataset.id);
+            if (sub === 'math') {
+                mathRecords = mathRecords.filter(r => r.id !== id);
+                localStorage.setItem('mathRec', JSON.stringify(mathRecords));
+                renderMath();
+            } else if (sub === 'major') {
+                majorRecords = majorRecords.filter(r => r.id !== id);
+                localStorage.setItem('majorRec', JSON.stringify(majorRecords));
+                renderMajor();
+            } else if (sub === 'eng') {
+                engRecords = engRecords.filter(r => r.id !== id);
+                localStorage.setItem('engRec', JSON.stringify(engRecords));
+                renderEng();
+            }
+        }
+    });
+
+    // ========== 导出导入 ==========
+    document.getElementById('exportData').onclick = () => {
+        const allData = {
+            mathRecords, majorRecords, engRecords,
+            finishArr,
+            planA, planB, planSunday,
+            dailySummaries,
+            triggeredAlarms: [...triggeredSet],
+            version: '6.0'
+        };
+        const jsonStr = JSON.stringify(allData, null, 2);
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(jsonStr).then(() => alert('全部数据已复制！')).catch(() => alert('复制失败，手动复制：\n' + jsonStr));
+        } else alert('浏览器不支持剪贴板，手动复制：\n' + jsonStr);
+    };
+
+    document.getElementById('openImport').onclick = () => { document.getElementById('importWrap').style.display = 'block'; };
+    document.getElementById('closeImport').onclick = () => { document.getElementById('importWrap').style.display = 'none'; document.getElementById('importText').value = ''; };
+    document.getElementById('confirmImport').onclick = () => {
+        const txt = document.getElementById('importText').value.trim();
+        if (!txt) return alert('请粘贴数据');
+        try {
+            const d = JSON.parse(txt);
+            if (d.finishArr) {
+                if (Array.isArray(d.finishArr) && d.finishArr.length > 0 && typeof d.finishArr[0] === 'string') {
+                    finishArr = d.finishArr.map(t => ({ planType: PLAN_A, time: t, date: getToday() }));
+                } else {
+                    finishArr = d.finishArr.map(f => {
+                        if (!f.date) f.date = getToday();
+                        return f;
+                    });
+                }
+            } else finishArr = [];
+            mathRecords = d.mathRecords || [];
+            majorRecords = d.majorRecords || [];
+            engRecords = d.engRecords || [];
+            if (d.planA) planA = d.planA;
+            if (d.planB) planB = d.planB;
+            if (d.planSunday) planSunday = d.planSunday;
+            if (d.dailySummaries) dailySummaries = d.dailySummaries;
+            if (d.triggeredAlarms) {
+                triggeredSet = new Set(d.triggeredAlarms);
+                saveTriggeredSet();
+            }
+            localStorage.setItem('mathRec', JSON.stringify(mathRecords));
+            localStorage.setItem('majorRec', JSON.stringify(majorRecords));
+            localStorage.setItem('engRec', JSON.stringify(engRecords));
+            localStorage.setItem('finishRecord', JSON.stringify(finishArr));
+            localStorage.setItem('customPlanA', JSON.stringify(planA));
+            localStorage.setItem('customPlanB', JSON.stringify(planB));
+            localStorage.setItem('customPlanSunday', JSON.stringify(planSunday));
+            localStorage.setItem('dailySummaries', JSON.stringify(dailySummaries));
+            renderMath();
+            renderMajor();
+            renderEng();
+            renderTaskList();
+            loadDailySummary();
+            document.getElementById('importWrap').style.display = 'none';
+            document.getElementById('importText').value = '';
+            alert('导入成功');
+        } catch (e) { alert('数据格式错误：' + e.message); }
+    };
+
+    // ========== 计划编辑弹窗 ==========
+    const editModal = document.getElementById('planEditModal');
+    const editWrap = document.getElementById('planEditWrap');
+    const editBtn = document.getElementById('editPlanBtn');
+    const closePlanBtn = document.getElementById('closePlanModal');
+    const savePlanBtn = document.getElementById('savePlanBtn');
+    const addPlanRowBtn = document.getElementById('addPlanRowBtn');
+    const resetDefaultPlan = document.getElementById('resetDefaultPlan');
+
+    function renderPlanEditor() {
+        const today = new Date();
+        const dayOfWeek = today.getDay();
+        let planToEdit;
+        if (dayOfWeek === 0) {
+            planToEdit = planSunday;
+        } else {
+            planToEdit = isADayMode ? planA : planB;
+        }
+        const sorted = [...planToEdit].sort((a, b) => time2Min(a.t) - time2Min(b.t));
+        editWrap.innerHTML = '';
+        sorted.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'plan-row';
+            div.innerHTML = `
+                <input type="time" class="pt" value="${item.t}" step="60">
+                <input type="time" class="pe" value="${item.e}" step="60">
+                <select class="pty">
+                    <option value="study" ${item.type === 'study' ? 'selected' : ''}>学习</option>
+                    <option value="rest" ${item.type === 'rest' ? 'selected' : ''}>休息</option>
+                    <option value="live" ${item.type === 'live' ? 'selected' : ''}>生活</option>
+                </select>
+                <input type="text" class="ptext" value="${item.text}" placeholder="任务内容">
+                <div class="plan-ops">
+                    <button class="btn-del-line" data-idx="${idx}">删除</button>
+                </div>
+            `;
+            editWrap.appendChild(div);
+        });
+        editModal.dataset.editType = dayOfWeek === 0 ? 'sunday' : (isADayMode ? 'planA' : 'planB');
+    }
+
+    addPlanRowBtn.onclick = () => {
+        const div = document.createElement('div');
+        div.className = 'plan-row';
+        div.innerHTML = `
+            <input type="time" class="pt" value="00:00" step="60">
+            <input type="time" class="pe" value="00:00" step="60">
+            <select class="pty">
+                <option value="study">学习</option>
+                <option value="rest">休息</option>
+                <option value="live">生活</option>
+            </select>
+            <input type="text" class="ptext" value="填写任务">
+            <div class="plan-ops">
+                <button class="btn-del-line">删除</button>
+            </div>
+        `;
+        editWrap.appendChild(div);
+    };
+
+    editWrap.addEventListener('click', e => {
+        if (e.target.classList.contains('btn-del-line')) {
+            const row = e.target.closest('.plan-row');
+            if (row) row.remove();
+        }
+    });
+
+    editBtn.onclick = () => {
+        renderPlanEditor();
+        editModal.style.display = 'flex';
+    };
+    closePlanBtn.onclick = () => { editModal.style.display = 'none'; };
+
+    resetDefaultPlan.onclick = () => {
+        const editType = editModal.dataset.editType || 'planA';
+        if (editType === 'sunday') {
+            if (!confirm('确定恢复默认周日计划？')) return;
+            planSunday = JSON.parse(JSON.stringify(defaultPlanSunday));
+            localStorage.setItem('customPlanSunday', JSON.stringify(planSunday));
+        } else if (editType === 'planA') {
+            if (!confirm('确定恢复默认A计划？')) return;
+            planA = JSON.parse(JSON.stringify(defaultPlanA));
+            localStorage.setItem('customPlanA', JSON.stringify(planA));
+        } else if (editType === 'planB') {
+            if (!confirm('确定恢复默认B计划？')) return;
+            planB = JSON.parse(JSON.stringify(defaultPlanB));
+            localStorage.setItem('customPlanB', JSON.stringify(planB));
+        }
+        editModal.style.display = 'none';
+        renderTaskList();
+        scheduleAlarms();
+    };
+
+    savePlanBtn.onclick = () => {
+        const rows = editWrap.querySelectorAll('.plan-row');
+        const newPlan = [];
+        let valid = true;
+        rows.forEach(row => {
+            const t = row.querySelector('.pt').value.trim();
+            const e = row.querySelector('.pe').value.trim();
+            const type = row.querySelector('.pty').value;
+            const text = row.querySelector('.ptext').value.trim();
+            if (!t || !e) {
+                valid = false;
+                return;
+            }
+            if (t && e) {
+                const durMin = getTimeDiff(t, e);
+                const dur = durMin >= 0 ? `${durMin}分钟` : '0分钟';
+                newPlan.push({ t, e, dur, type, text });
+            }
+        });
+        if (!valid) {
+            alert('时间不能为空，请为每行选择开始和结束时间');
+            return;
+        }
+        if (newPlan.length === 0) {
+            alert('计划不能为空');
+            return;
+        }
+        newPlan.sort((a, b) => time2Min(a.t) - time2Min(b.t));
+
+        const editType = editModal.dataset.editType || 'planA';
+        if (editType === 'sunday') {
+            planSunday = newPlan;
+            localStorage.setItem('customPlanSunday', JSON.stringify(planSunday));
+        } else if (editType === 'planA') {
+            planA = newPlan;
+            localStorage.setItem('customPlanA', JSON.stringify(planA));
+        } else if (editType === 'planB') {
+            planB = newPlan;
+            localStorage.setItem('customPlanB', JSON.stringify(planB));
+        }
+        editModal.style.display = 'none';
+        renderTaskList();
+        scheduleAlarms();
+    };
+
+    // ========== 历史记录 ==========
+    function renderHistory(dateStr) {
+        if (!dateStr) dateStr = getToday();
+        document.getElementById('historyDate').value = dateStr;
+        const allRecords = finishArr.filter(f => f.date === dateStr);
+        const plan = getNowPlan();
+        const records = allRecords.filter(f => {
+            const task = plan.find(t => t.t === f.time);
+            return task && task.type === 'study';
+        });
+        records.sort((a,b) => a.time.localeCompare(b.time));
+        const total = records.length;
+        const late = records.filter(r => r.late).length;
+        let studyMin = 0;
+        records.forEach(rec => {
+            const task = plan.find(t => t.t === rec.time && t.type === 'study');
+            if (task) {
+                studyMin += getTimeDiff(task.t, task.e);
+            }
+        });
+        const sh = Math.floor(studyMin / 60);
+        const sm = studyMin % 60;
+        document.getElementById('hTotal').innerText = total;
+        document.getElementById('hLate').innerText = late;
+        document.getElementById('hStudyTime').innerText = `${sh}h${sm > 0 ? sm : 'm'}`;
+
+        const studyTasks = plan.filter(t => t.type === 'study');
+        const totalTasks = studyTasks.length;
+        const rate = totalTasks > 0 ? Math.round((total / totalTasks) * 100) : 0;
+        document.getElementById('hRate').innerText = rate + '%';
+
+        const list = document.getElementById('historyList');
+        list.innerHTML = '';
+        if (records.length === 0) {
+            list.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:20px;">该日暂无学习完成记录</div>';
+            return;
+        }
+        records.forEach(rec => {
+            const task = plan.find(t => t.t === rec.time);
+            const text = task ? task.text : `(已删除任务) ${rec.planType} ${rec.time}`;
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            div.innerHTML = `
+                <span class="h-time">${rec.time}</span>
+                <span class="h-text">${text}</span>
+                <span class="h-badge ${rec.late ? 'late' : ''}">${rec.late ? '⏰补' : '✅'}</span>
+            `;
+            list.appendChild(div);
+        });
+
+        window._historyData = { date: dateStr, records };
+    }
+
+    document.getElementById('exportCsvBtn').onclick = function() {
+        const data = window._historyData;
+        if (!data || !data.records || data.records.length === 0) {
+            alert('当前日期没有学习记录可导出');
+            return;
+        }
+        const rows = [
+            ['时间', '任务内容', '状态']
+        ];
+        data.records.forEach(r => {
+            const plan = getNowPlan();
+            const task = plan.find(t => t.t === r.time);
+            const text = task ? task.text : `(已删除) ${r.planType} ${r.time}`;
+            rows.push([r.time, text, r.late ? '补打卡' : '按时完成']);
+        });
+        const csvContent = rows.map(row => row.join(',')).join('\n');
+        const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `学习记录_${data.date}.csv`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    };
+
+    document.getElementById('historyBtn').onclick = () => {
+        document.getElementById('historyModal').style.display = 'flex';
+        renderHistory(getToday());
+    };
+    document.getElementById('historyDate').addEventListener('change', function() {
+        renderHistory(this.value);
+    });
+
+    // ========== 每日总结功能 ==========
+    function loadDailySummary() {
+        const today = getToday();
+        document.getElementById('summaryDateLabel').textContent = `日期：${today}`;
+        const summary = dailySummaries[today] || '';
+        document.getElementById('dailySummaryText').value = summary;
+    }
+
+    function saveDailySummary() {
+        const today = getToday();
+        const text = document.getElementById('dailySummaryText').value.trim();
+        if (text) {
+            dailySummaries[today] = text;
+        } else {
+            delete dailySummaries[today];
+        }
+        localStorage.setItem('dailySummaries', JSON.stringify(dailySummaries));
+        alert('总结已保存！');
+    }
+
+    function clearDailySummary() {
+        const today = getToday();
+        if (confirm('确认清空今日总结？')) {
+            delete dailySummaries[today];
+            localStorage.setItem('dailySummaries', JSON.stringify(dailySummaries));
+            document.getElementById('dailySummaryText').value = '';
+            alert('已清空');
+        }
+    }
+
+    document.getElementById('saveSummaryBtn').addEventListener('click', saveDailySummary);
+    document.getElementById('clearSummaryBtn').addEventListener('click', clearDailySummary);
+
+    // ========== 初始化 ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        // 修复滚动位置偏移
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        // 加载已触发闹钟记录
+        loadTriggeredSet();
+
+        loadFinishArr();
+
+        document.getElementById('mathDate').value = getToday();
+        document.getElementById('majorDate').value = getToday();
+        document.getElementById('engDate').value = getToday();
+
+        // 恢复自定义铃声数据
+        if (localStorage.getItem('customRingData')) {
+            customRingData = localStorage.getItem('customRingData');
+            customRingName = localStorage.getItem('customRingName') || '';
+        }
+
+        const savedVol = localStorage.getItem('volVal');
+        if (savedVol !== null) volSlider.value = savedVol;
+        if (darkMode) document.body.classList.add('dark');
+        document.getElementById('switchDay').innerText = isADayMode ? '切换B日复盘' : '切换A日新课';
+        if (!alarmSwitch) {
+            document.getElementById('switchAlarm').innerText = '开启闹钟提醒';
+            document.getElementById('switchAlarm').className = 'btn-close';
+            document.getElementById('alarmState').innerText = '已关闭';
+            document.getElementById('alarmState').style.color = '#ef4444';
+            document.getElementById('statusTip').innerText = '❌ 闹钟已关闭，不再提醒';
+        }
+
+        let displayName = RING_TYPES[currentRingType] || currentRingType;
+        if (currentRingType === 'custom' && customRingName) {
+            displayName = '自定义: ' + customRingName;
+        } else if (currentRingType === 'custom') {
+            displayName = '自定义 (已上传)';
+        }
+        document.getElementById('currentRingLabel').textContent = displayName;
+
+        // 立即更新所有显示
+        restoreFilterUI();
+        renderTaskList();
+        renderMath();
+        renderMajor();
+        renderEng();
+        updateClock();
+        loadDailySummary();
+        scheduleAlarms();
+
+        // 页面加载后检查是否有遗漏的闹钟（比如页面加载时间已经过了某个任务点）
+        setTimeout(() => {
+            checkAndTriggerMissedAlarms();
+        }, 1000);
+
+        // 启动定时器
+        setInterval(() => {
+            updateClock();
+            checkAlarmTime();
+        }, 500);
+
+        // 每分钟更新任务列表（避免频繁重建DOM）
+        setInterval(() => {
+            renderTaskList();
+        }, 60000);
+
+        console.log('✅ 考研闹钟已启动（修复版）');
+    });
+
+    function restoreFilterUI() {
+        document.querySelectorAll('.sub-math .date-tab').forEach(tab => {
+            if (tab.dataset.day === mathActiveDay) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        if (mathActiveDay === 'custom' && mathCustomVal) {
+            document.getElementById('mathCustomDate').value = mathCustomVal;
+        } else {
+            document.getElementById('mathCustomDate').value = '';
+        }
+        document.querySelectorAll('.math-tabs .category-tab').forEach(tab => {
+            if (tab.dataset.cat === mathActiveCat) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        document.querySelectorAll('.sub-major .date-tab').forEach(tab => {
+            if (tab.dataset.day === majorActiveDay) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        if (majorActiveDay === 'custom' && majorCustomVal) {
+            document.getElementById('majorCustomDate').value = majorCustomVal;
+        } else {
+            document.getElementById('majorCustomDate').value = '';
+        }
+        document.querySelectorAll('.major-tabs .category-tab').forEach(tab => {
+            if (tab.dataset.cat === majorActiveCat) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        document.querySelectorAll('.sub-english .date-tab').forEach(tab => {
+            if (tab.dataset.day === engActiveDay) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        if (engActiveDay === 'custom' && engCustomVal) {
+            document.getElementById('engCustomDate').value = engCustomVal;
+        } else {
+            document.getElementById('engCustomDate').value = '';
+        }
+        document.querySelectorAll('.eng-tabs .category-tab').forEach(tab => {
+            if (tab.dataset.cat === engActiveCat) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+    }
+</script>
+</body>
+</html>
